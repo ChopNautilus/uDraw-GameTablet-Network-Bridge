@@ -1,0 +1,33 @@
+# Build outputs
+build/
+dist/
+*.o
+*.obj
+*.elf
+*.uf2
+*.bin
+*.hex
+*.map
+*.self
+*.vpk
+*.spec
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Editors / OS
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local-only configuration and logs
+*.log
+.env
+.env.*

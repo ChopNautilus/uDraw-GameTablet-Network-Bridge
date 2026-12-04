@@ -1,0 +1,3 @@
+#include "protocol.h"
+static uint16_t be(const uint8_t*p){return((uint16_t)p[0]<<8)|p[1];}static uint16_t crc(const uint8_t*d,unsigned n){uint16_t c=0xffff;for(unsigned i=0;i<n;i++){c^=(uint16_t)d[i]<<8;for(int b=0;b<8;b++)c=(c&0x8000)?(c<<1)^0x1021:c<<1;}return c;}
+bool protocol_decode(const uint8_t*d,unsigned n,pen_state_t*o){if(n!=16||d[0]!='U'||d[1]!='D'||d[2]!=1||d[3]!=1||crc(d,14)!=be(d+14))return false;o->sequence=be(d+4);o->flags=d[6];o->buttons=d[7];o->x=be(d+8);o->y=be(d+10);o->pressure=d[12];if(o->x>1919||o->y>1079)return false;o->in_surface=d[6]&1;o->pen_present=d[6]&2;o->tip_down=d[6]&4;return true;}
