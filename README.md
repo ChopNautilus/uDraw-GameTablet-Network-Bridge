@@ -103,3 +103,12 @@ This is an independent compatibility project. THQ, uDraw, PlayStation, PS3 and P
 ## License
 
 Project-authored source code and documentation in this repository are released under the MIT License, except for third-party files that retain their own license headers and terms. See `THIRD_PARTY.md`.
+
+
+### v1.3: PS Vita motion support
+
+The PS Vita sender now streams its accelerometer over Wi-Fi to the Pico 2 W. The Pico places X/Y/Z values into bytes 19-24 of the existing 27-byte uDraw HID input report; byte positions 25-26 remain unchanged. No USB descriptor changes are required. The PC sender remains unchanged.
+
+In the Vita main menu select **TILT SPEED: < 1 >** with Left/Right (or Cross to cycle) before choosing CONNECT. Levels 1-4 use 8, 16, 24, and 32 HID units per g respectively; all are slower than the earlier experimental v1.2 setting of 64. X and Y are inverted to match normal handheld orientation and motion is smoothed using an 80/20 low-pass filter. The setting lasts until the app exits.
+
+For a new installation build and flash the Pico firmware from this source and install the Vita Sender VPK. If you already have the working motion-enabled v1.1 Pico firmware, only update the Vita VPK. See docs/MOTION.md and CHANGELOG.md.

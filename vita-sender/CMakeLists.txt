@@ -16,7 +16,7 @@ add_executable(${PROJECT_NAME} src/main.c)
 target_compile_options(${PROJECT_NAME} PRIVATE -Wall -Wextra -Werror=implicit-function-declaration)
 target_link_libraries(${PROJECT_NAME}
   vita2d
-  SceCtrl_stub SceTouch_stub SceDisplay_stub SceGxm_stub
+  SceCtrl_stub SceTouch_stub SceMotion_stub SceDisplay_stub SceGxm_stub
   SceSysmodule_stub SceNet_stub SceNetCtl_stub
   SceIme_stub SceCommonDialog_stub ScePgf_stub ScePvf_stub
   SceAppMgr_stub SceAppUtil_stub
@@ -25,7 +25,7 @@ target_link_libraries(${PROJECT_NAME}
 
 vita_create_self(${PROJECT_NAME}.self ${PROJECT_NAME})
 vita_create_vpk(udraw-vita-sender.vpk "UDRW00001" ${PROJECT_NAME}.self
-  VERSION "00.12"
+  VERSION "00.15"
   NAME "uDraw Vita Sender"
   FILE sce_sys/icon0.png sce_sys/icon0.png
   FILE sce_sys/livearea/contents/bg.png sce_sys/livearea/contents/bg.png
